@@ -1,6 +1,0 @@
-seed= 14 sample=0 FAIL NO_JSON (cắt)      49.38s
-seed= 14 sample=1 FAIL NO_JSON (cắt)      35.98s
-seed= 15 sample=0 PASS                    31.19s
-seed= 15 sample=1 FAIL NO_JSON (cắt)       40.3s
-
-4 lượt mới, 1 PASS -> runs\lfm_easy_s14.jsonl

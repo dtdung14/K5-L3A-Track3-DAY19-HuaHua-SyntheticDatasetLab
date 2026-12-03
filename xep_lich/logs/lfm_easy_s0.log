@@ -1,6 +1,0 @@
-seed=  0 sample=0 FAIL NOT_IN              45.7s
-seed=  0 sample=1 PASS                    30.41s
-seed=  1 sample=0 PASS                    38.39s
-seed=  1 sample=1 PASS                    25.88s
-
-4 lượt mới, 3 PASS -> runs\lfm_easy_s0.jsonl
