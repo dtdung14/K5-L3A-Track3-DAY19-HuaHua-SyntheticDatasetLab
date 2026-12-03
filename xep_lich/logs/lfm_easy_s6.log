@@ -1,0 +1,6 @@
+seed=  6 sample=0 PASS                     35.8s
+seed=  6 sample=1 PASS                    37.27s
+seed=  7 sample=0 FAIL NO_JSON (cắt)      34.84s
+seed=  7 sample=1 FAIL NO_JSON (cắt)      30.25s
+
+4 lượt mới, 2 PASS -> runs\lfm_easy_s6.jsonl

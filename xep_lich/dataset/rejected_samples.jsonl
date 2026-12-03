@@ -1,0 +1,4 @@
+{"difficulty": "easy", "seed": 0, "model": "liquid/lfm-3-1.7b:free", "output": "{\"M1\":\"S4\",\"M2\":\"S3\",\"M3\":\"S2\",\"M4\":\"S1\"}", "reasons": [{"code": "NOT_IN", "msg": "M4 không được ở S1"}]}
+{"difficulty": "easy", "seed": 10, "model": "liquid/lfm-3-1.7b:free", "output": "", "reasons": [{"code": "NO_JSON", "msg": "không tìm thấy đối tượng JSON nào"}]}
+{"difficulty": "easy", "seed": 12, "model": "liquid/lfm-3-1.7b:free", "output": "", "reasons": [{"code": "NO_JSON", "msg": "không tìm thấy đối tượng JSON nào"}]}
+{"difficulty": "easy", "seed": 12, "model": "liquid/lfm-3-1.7b:free", "output": "", "reasons": [{"code": "NO_JSON", "msg": "không tìm thấy đối tượng JSON nào"}]}

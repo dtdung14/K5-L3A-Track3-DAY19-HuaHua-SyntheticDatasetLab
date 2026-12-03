@@ -1,0 +1,6 @@
+seed= 12 sample=0 FAIL NO_JSON (cắt)      57.72s
+seed= 12 sample=1 FAIL NO_JSON (cắt)      32.93s
+seed= 13 sample=0 FAIL NO_JSON (cắt)      33.38s
+seed= 13 sample=1 FAIL NO_JSON (cắt)      34.67s
+
+4 lượt mới, 0 PASS -> runs\lfm_easy_s12.jsonl
