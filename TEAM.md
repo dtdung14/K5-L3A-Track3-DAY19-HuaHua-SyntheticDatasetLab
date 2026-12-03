@@ -56,7 +56,7 @@ Cả hai phần.
 
 ### Bằng chứng
 
-- Commit: `ad9e0bc` (code, dữ liệu, README) và `82c9ef0` (xoá log console).
+- Commit: `ad9e0bc` (code, dữ liệu, README), `82c9ef0` (xoá log console), `e1e9a22` (thêm TEAM.md), `1c4b8b5` (sửa cách xưng hô và dòng về AI trong README).
 - Tính lại số liệu từ dữ liệu đã có, không cần gọi model:
   ```bash
   cd xep_lich

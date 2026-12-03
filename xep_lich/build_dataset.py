@@ -5,9 +5,11 @@
 
 Luôn chấm lại từ output thô: nếu vá verifier thì chạy lại lệnh này là cả pool được chấm lại.
 Kết quả: dataset/kept.jsonl, dataset/rejected_samples.jsonl, dataset/stats.json
+(đổi thư mục ra bằng --out-dir, vd khi chấm một lần chạy mới mà không ghi đè dataset/)
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from collections import Counter, defaultdict
@@ -20,7 +22,11 @@ REJECT_PER_CODE = 3  # số mẫu bị loại giữ lại cho mỗi mã lý do
 
 
 def main():
-    files = [Path(p) for p in sys.argv[1:]] or sorted(Path("runs").glob("*.jsonl"))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("files", nargs="*", help="mặc định: runs/*.jsonl")
+    ap.add_argument("--out-dir", default="dataset")
+    args = ap.parse_args()
+    files = [Path(p) for p in args.files] or sorted(Path("runs").glob("*.jsonl"))
     if not files:
         sys.exit("Không có file nào trong runs/. Chạy generate.py trước.")
 
@@ -61,7 +67,7 @@ def main():
                 rejected[code].append({"difficulty": r["difficulty"], "seed": r["seed"], "model": r["model"],
                                        "output": r["output"], "reasons": v["reasons"]})
 
-    out = Path("dataset")
+    out = Path(args.out_dir)
     out.mkdir(exist_ok=True)
     with (out / "kept.jsonl").open("w", encoding="utf-8") as f:
         for k in kept:
@@ -88,7 +94,7 @@ def main():
                                 "runs": g["runs"], "errors": g["errors"], "graded": graded, "pass": g["pass"],
                                 "pass_rate": round(rate, 4), "tasks_all_pass": all_p, "tasks_all_fail": all_f,
                                 "tasks_mixed": mixed, "fail_reasons_first": dict(g["reasons"].most_common())})
-    print(f"\nGiữ sau dedupe (cùng task + cùng lịch): {len(kept)} mẫu -> dataset/kept.jsonl")
+    print(f"\nGiữ sau dedupe (cùng task + cùng lịch): {len(kept)} mẫu -> {out / 'kept.jsonl'}")
     print("\nLý do FAIL (mã đầu tiên của mỗi lượt):")
     for gs in stats["groups"]:
         print(f"  {gs['model']} / {gs['difficulty']}: {gs['fail_reasons_first']}")

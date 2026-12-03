@@ -51,11 +51,19 @@ Lý do FAIL: 22/23 lượt FAIL là `NO_JSON`, và cả 22 lượt này đều c
 
 Chỉ cần Python ≥ 3.10 (thư viện chuẩn), và một key OpenRouter miễn phí (hoặc [Ollama](https://ollama.com) với `--backend ollama`).
 
+Mọi lệnh chạy bên trong thư mục `xep_lich`.
+
 ```bash
-python redteam.py --seeds 0-29 --difficulty all             # red team, không cần model
-# key OpenRouter trong file .env: OPENROUTER_API_KEY=...  (lần chạy chính chia seed thành 10 tiến trình song song)
-python generate.py --backend openrouter --model liquid/lfm-3-1.7b:free --difficulty easy --seeds 0-19 --k 2 --max-tokens 8192 --out runs/lfm_easy.jsonl
-python build_dataset.py                                      # chấm lại toàn bộ runs/, in bảng số
+cd xep_lich
+# 1) Tính lại số liệu từ dữ liệu đã nộp (không cần model, không cần key)
+python build_dataset.py                                      # chấm lại runs/: 40 lượt, 17 PASS, giữ 13
+python redteam.py --seeds 0-29 --difficulty all              # bảng v1/v2
+
+# 2) Sinh lại từ đầu bằng model (cần OPENROUTER_API_KEY=... trong file .env)
+#    Ghi ra thư mục mới để không trộn với runs/ và không ghi đè dataset/.
+#    Lần chạy chính chia seed thành 10 tiến trình song song; một tiến trình cũng ra cùng loại kết quả.
+python generate.py --backend openrouter --model liquid/lfm-3-1.7b:free --difficulty easy --seeds 0-19 --k 2 --max-tokens 8192 --out runs_new/lfm_easy.jsonl
+python build_dataset.py runs_new/*.jsonl --out-dir dataset_new
 ```
 
 `generate.py` ghi **mọi** lượt vào `runs/` (output thô, cả lượt FAIL và lượt lỗi), và chạy lại thì tiếp tục từ chỗ dừng. `build_dataset.py` luôn chấm lại từ output thô, nên khi vá verifier thì chạy lại lệnh này là cả pool được chấm lại.
