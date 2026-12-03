@@ -19,7 +19,7 @@ Theo thứ tự, gặp lỗi đầu tiên ở tầng parse thì dừng:
 
 ## Đã thử lừa verifier thế nào ([redteam.py](redteam.py) → [redteam_results.md](redteam_results.md))
 
-Tụi mình viết 21 loại output của một "model lười" và chạy chúng trên 90 task (seed 0–29 × 3 độ khó). Với mỗi ca, đáp án đúng lấy từ ý định của ca đó, hoặc từ tập lời giải brute-force nếu ca chỉ có một lịch.
+Tôi viết 21 loại output của một "model lười" và chạy chúng trên 90 task (seed 0–29 × 3 độ khó). Với mỗi ca, đáp án đúng lấy từ ý định của ca đó, hoặc từ tập lời giải brute-force nếu ca chỉ có một lịch.
 
 - **v1 (bản đầu, ngây thơ, vẫn giữ trong code):** lấy mọi `{...}` bằng regex, cho PASS nếu *bất kỳ* object nào không vi phạm, và chỉ kiểm các cuộc họp có mặt. v1 bị lừa ở **10 loại** output, mỗi loại 90/90 task: `{}`, thiếu cuộc họp, chỉ nộp một cuộc họp, key lạ, slot không tồn tại, giá trị là danh sách slot, lịch lồng trong key khác, nộp nhiều lịch, sai trước đúng sau, key trùng.
 - Ở ca chữ thường `"s3"`, v1 cho PASS **đúng nhưng vì lý do sai**: v1 bỏ qua mọi giá trị không hợp lệ, nên thực ra nó đang chấm một lịch rỗng.
@@ -71,4 +71,4 @@ python build_dataset.py                                      # chấm lại toà
 - 22 lượt bị cắt vẫn nằm trong `runs/`. Muốn biết model có giải được không nếu cho nhiều token hơn thì phải chạy lại với `max_tokens` lớn hơn.
 - Chưa chấm tay mẫu thật để đo tỉ lệ đồng ý giữa người và verifier.
 
-*Có dùng AI coding assistant (Claude Code) để dựng khung code; nhóm đã đọc và giải thích được verifier.*
+*Có dùng AI coding assistant (Claude Code) để viết code, chạy pipeline và viết README. Tôi chọn đề tài, chọn model/backend và duyệt kết quả.*
